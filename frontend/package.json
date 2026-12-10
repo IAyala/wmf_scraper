@@ -16,7 +16,7 @@
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.4",
     "react-select": "^5.10.1",
-    "recharts": "^2.15.1"
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
@@ -30,5 +30,8 @@
     ">0.2%",
     "not dead",
     "not op_mini all"
-  ]
+  ],
+  "allowScripts": {
+    "esbuild": true
+  }
 }

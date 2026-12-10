@@ -34,6 +34,9 @@
 			]
 		}
 	},
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/coder/.claude"
+	},
 	"postCreateCommand": "bash /home/coder/source/environment/init.sh",
 	"mounts": [
 		"source=${localEnv:HOME}/.ssh,target=/home/coder/.ssh,type=bind,consistency=delegated",

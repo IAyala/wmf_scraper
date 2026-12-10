@@ -138,6 +138,19 @@ make bump-major     # 0.1.0 -> 1.0.0   breaking changes
 
 ## Releasing
 
+The quick way, for a patch release:
+
+```bash
+make release MESSAGE="What changed"
+```
+
+It runs `make check`, commits everything with that message, bumps the patch
+version in a commit of its own ("Release v0.0.2"), tags it with the message and
+pushes `master` and the tag together, which deploys. Nothing is committed if
+`make check` fails.
+
+Step by step, or for a minor or major release:
+
 ```bash
 make bump-patch
 git commit -am "Release v$(make -s version)"

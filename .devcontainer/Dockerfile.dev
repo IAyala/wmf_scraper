@@ -61,6 +61,10 @@ RUN mkdir -p /etc/apt/keyrings \
 # on the system-wide PATH at /usr/local/bin so non-interactive shells
 # (e.g. `make`) find them without any PATH gymnastics.
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /usr/local/bin/
+# Keep the virtualenv in the container, not in the bind-mounted source, so a
+# rebuild starts clean and it sits on the same filesystem as the uv cache
+# (which lets uv hardlink packages instead of copying them).
+ENV UV_PROJECT_ENVIRONMENT=/home/coder/.venv
 
 # Install `flyctl` — the Fly.io CLI used to deploy the cloud relay. Same
 # pattern as uv: copy a binary out of the official image into the system
@@ -91,7 +95,14 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY .devcontainer/.bashrc /root/.bashrc
 COPY .devcontainer/.bashrc ${HOME}/.bashrc
 
+# Install the Claude Code CLI as `coder` with the official native installer.
+# It lands in ~/.local/bin (not ~/.claude, which is bind-mounted from the
+# host), so add that to PATH for every shell. Auto-updates itself afterwards.
+RUN curl -fsSL https://claude.ai/install.sh | bash
+ENV PATH="${HOME}/.local/bin:${PATH}"
+
+RUN chown -R coder:coder ${HOME}
+
 USER coder
-RUN find ${HOME} -print0 | xargs -0 -n 1 -P 8 chown coder:coder || true
 
 WORKDIR ${HOME}/source
