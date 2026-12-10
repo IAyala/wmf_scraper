@@ -163,7 +163,7 @@ async def query_country_results_for_competition(
             )
         )
     return [
-        CountryResultsWithPosition(**res.dict(), position=pos + 1)
+        CountryResultsWithPosition(**res.model_dump(), position=pos + 1)
         for pos, res in enumerate(sorted(result, key=lambda x: x.average_score, reverse=True))
     ]
 
@@ -182,7 +182,7 @@ def ranked_overalls(rows) -> list[CompetitionOverallWithPosition]:
         for elem in rows
     ]
     return [
-        CompetitionOverallWithPosition(**res.dict(), position=pos + 1)
+        CompetitionOverallWithPosition(**res.model_dump(), position=pos + 1)
         for pos, res in enumerate(sorted(result, key=lambda x: x.total_score, reverse=True))
     ]
 
@@ -217,7 +217,7 @@ def ranked_task_results(results: list[TaskResult]) -> list[TaskResultWithPositio
         if result.net_score != previous_score:
             position = index
             previous_score = result.net_score
-        ranked.append(TaskResultWithPosition(**result.dict(), position=position))
+        ranked.append(TaskResultWithPosition(**result.model_dump(), position=position))
     return ranked
 
 
@@ -362,7 +362,7 @@ async def query_positions_by_competitor_in_competition(
         select(CompetitorModel).where(CompetitorModel.competitor_name == competitor_name)
     ).one_or_none()
     if task_orders and competitor:
-        result = CompetitorOverallByTask(**competitor.dict(), task_orders=task_orders)
+        result = CompetitorOverallByTask(**competitor.model_dump(), task_orders=task_orders)
         for task_order in task_orders:
             results_up_to_task = await query_overall_results_for_competition(
                 competition_id=competition_id, session=session, up_to_task=task_order
