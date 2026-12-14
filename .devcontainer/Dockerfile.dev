@@ -66,14 +66,17 @@ COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /usr/local/bin/
 # (which lets uv hardlink packages instead of copying them).
 ENV UV_PROJECT_ENVIRONMENT=/home/coder/.venv
 
-# Install `flyctl` — the Fly.io CLI used to deploy the cloud relay. Same
+# Install `flyctl` — the Fly.io CLI used to deploy the app. Same
 # pattern as uv: copy a binary out of the official image into the system
-# PATH so `make cloud-relay-deploy` works from any shell. The user still
+# PATH so `make deploy` works from any shell. The user still
 # has to `flyctl auth login` once to authorize their account.
 #
 # Pinned to `latest` (dev-tool, doesn't need strict reproducibility);
 # bump to a specific tag like `v0.3.214` if you want to lock the version.
 COPY --from=flyio/flyctl:latest /flyctl /usr/local/bin/flyctl
+# The image ships only `flyctl`; the official installer also adds `fly`,
+# which the Makefile and README use.
+RUN ln -sf /usr/local/bin/flyctl /usr/local/bin/fly
 
 # One Password
 RUN curl -sS https://downloads.1password.com/linux/keys/1password.asc | \

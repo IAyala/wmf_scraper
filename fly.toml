@@ -2,7 +2,7 @@
 # See https://fly.io/docs/reference/configuration/
 
 app = 'wmf-scraper'
-primary_region = 'ams'
+primary_region = 'fra'
 console_command = '/bin/bash'
 
 [build]

@@ -185,7 +185,7 @@ credentials, `API_KEY`) live on Fly and are never read by CI.
 
 ## Deployment
 
-The app deploys to the Fly.io app **`wmf-scraper`**, in `ams`, with the
+The app deploys to the Fly.io app **`wmf-scraper`**, in `fra`, with the
 `wmf_data` volume mounted at `/data` holding the SQLite database. Tag pushes
 deploy automatically; `make deploy` deploys from your machine when you need to.
 
